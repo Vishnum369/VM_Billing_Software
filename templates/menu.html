@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="bg-white p-4 rounded shadow">
+  <h2 class="font-bold text-lg">Menu Management</h2>
+  <form method="post" class="mt-3 grid grid-cols-4 gap-2">
+    <input name="name" placeholder="Name" class="p-2 border rounded" required/>
+    <input name="price" placeholder="Price" type="number" class="p-2 border rounded" required/>
+    <input name="stock" placeholder="Stock" type="number" class="p-2 border rounded" value="10"/>
+    <input name="category" placeholder="Category" class="p-2 border rounded"/>
+    <button class="col-span-4 bg-black text-white p-2 rounded mt-2">Add Item</button>
+  </form>
+  <div class="mt-4">
+    <table class="w-full text-left">
+      <thead><tr><th>Name</th><th>Price</th><th>Stock</th><th>Action</th></tr></thead>
+      <tbody>
+        {% for it in items %}
+        <tr><td>{{ it.name }}</td><td>₹{{ it.price }}</td><td>{{ it.stock }}</td><td><a href="{{ url_for('menu_delete', id=it.id) }}" class="text-red-600">Delete</a></td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

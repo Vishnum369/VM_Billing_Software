@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="bg-white p-4 rounded shadow">
+  <h2 class="font-bold">Users</h2>
+  <a class="bg-black text-white px-3 py-1 rounded" href="{{ url_for('auth_register') }}">Create user</a>
+  <div class="mt-3">
+    <table class="w-full">
+      <thead><tr><th>Name</th><th>Email</th><th>Role</th></tr></thead>
+      <tbody>
+        {% for u in users %}
+        <tr><td>{{ u.name }}</td><td>{{ u.email }}</td><td>{{ u.role }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

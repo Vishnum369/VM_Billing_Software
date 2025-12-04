@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="bg-white p-4 rounded shadow max-w-md">
+  <h2 class="font-bold">Create User</h2>
+  {% if error %}<div class="bg-red-100 p-2 mb-2">{{ error }}</div>{% endif %}
+  <form method="post">
+    <label>Name</label><input name="name" class="w-full p-2 border rounded mb-2" required/>
+    <label>Email</label><input name="email" class="w-full p-2 border rounded mb-2" required/>
+    <label>Password</label><input name="password" type="password" class="w-full p-2 border rounded mb-2" required/>
+    <label>Role</label>
+    <select name="role" class="w-full p-2 border rounded mb-2"><option value="staff">Staff</option><option value="admin">Admin</option></select>
+    <button class="bg-black text-white px-3 py-2 rounded">Create</button>
+  </form>
+</div>
+{% endblock %}

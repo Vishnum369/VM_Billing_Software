@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="bg-white p-4 rounded shadow">
+  <h2 class="font-bold text-lg">Orders</h2>
+  <div class="mt-3 space-y-2">
+    {% for o in orders %}
+      <div class="p-2 border rounded">
+        <div><strong>#{{ o.id }} - ₹{{ o.total_amount }}</strong></div>
+        <div class="text-sm">{{ o.customer_name }} — {{ o.payment_details }}</div>
+        <div class="text-xs text-gray-500">{{ o.timestamp }}</div>
+        <div>Items: {{ o.items_json }}</div>
+      </div>
+    {% else %}<div>No orders</div>{% endfor %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="bg-white p-4 rounded shadow">
+  <h2 class="font-bold text-lg">Billing</h2>
+  {% if error %}<div class="bg-red-100 p-2 mb-2">{{ error }}</div>{% endif %}
+  {% if success %}<div class="bg-green-100 p-2 mb-2">{{ success }}</div>{% endif %}
+  <div class="grid grid-cols-3 gap-4">
+    <div class="col-span-2">
+      <h3 class="font-semibold">Menu</h3>
+      <div class="grid grid-cols-3 gap-2 mt-2">
+        {% for it in items %}
+        <div class="p-2 border rounded text-center">
+          <div class="font-semibold">{{ it.name }}</div>
+          <div class="text-sm">₹{{ it.price }}</div>
+          <div class="text-xs">Stock: {{ it.stock }}</div>
+          <button onclick="addItem('{{ it.name }}', {{ it.price }})" class="mt-2 bg-indigo-600 text-white px-2 py-1 rounded">Add</button>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    <div>
+      <h3 class="font-semibold">Order</h3>
+      <form method="post" id="orderForm">
+        <label>Customer</label>
+        <input name="customer" id="customer" class="w-full p-2 border rounded mb-2" placeholder="Customer name"/>
+        <input type="hidden" name="items_json" id="items_json"/>
+        <label>Total</label>
+        <input name="total" id="total" class="w-full p-2 border rounded mb-2" readonly/>
+        <label>Primary Method</label>
+        <select name="pm1" id="pm1" class="w-full p-2 border rounded mb-2">
+          <option>Cash</option><option>Card</option><option>UPI</option>
+        </select>
+        <input name="a1" id="a1" placeholder="Primary amount" class="w-full p-2 border rounded mb-2"/>
+        <label>Secondary Method (optional)</label>
+        <select name="pm2" id="pm2" class="w-full p-2 border rounded mb-2"><option value=''>None</option><option>Cash</option><option>Card</option><option>UPI</option></select>
+        <input name="a2" id="a2" placeholder="Secondary amount" class="w-full p-2 border rounded mb-2"/>
+        <button class="bg-black text-white p-2 rounded" type="submit">Place Order</button>
+      </form>
+      <div class="mt-4">
+        <h4 class="font-semibold">Selected items</h4>
+        <div id="selected"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  let orderItems = [];
+  function addItem(name, price){
+    let found = orderItems.find(i=>i.name===name);
+    if(found) found.qty+=1; else orderItems.push({name, price, qty:1});
+    render();
+  }
+  function render(){
+    document.getElementById('selected').innerHTML = orderItems.map(i=>`<div>${i.name} x ${i.qty} = ₹${i.price*i.qty}</div>`).join('');
+    const total = orderItems.reduce((s,i)=>s + i.price*i.qty, 0);
+    document.getElementById('total').value = total;
+    document.getElementById('items_json').value = JSON.stringify(orderItems);
+    document.getElementById('a1').value = total;
+    document.getElementById('a2').value = '';
+    document.getElementById('pm2').value = '';
+  }
+  document.getElementById('orderForm').addEventListener('submit', function(e){
+    // let server handle validation
+  });
+</script>
+{% endblock %}

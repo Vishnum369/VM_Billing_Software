@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset='utf-8'>
+  <meta name='viewport' content='width=device-width,initial-scale=1'>
+  <title>VM POS Full</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50 text-gray-900">
+<nav class="bg-black text-white p-4 flex items-center justify-between">
+  <div class="flex items-center gap-4">
+    <img src="/static/logo.svg" alt="logo" class="h-10"/>
+    <span class="font-bold">VM POS - Bat Edition</span>
+  </div>
+  <div>
+    {% if current_user %}
+      <a class="px-3" href="{{ url_for('dashboard') }}">Dashboard</a>
+      <a class="px-3" href="{{ url_for('billing') }}">Billing</a>
+      <a class="px-3" href="{{ url_for('menu_page') }}">Menu</a>
+      <a class="px-3" href="{{ url_for('orders_page') }}">Orders</a>
+      <a class="px-3" href="{{ url_for('reports') }}">Reports</a>
+      {% if current_user and current_user.role=='admin' %}
+        <a class="px-3" href="{{ url_for('users') }}">Users</a>
+      {% endif %}
+      <a class="px-3" href="{{ url_for('auth_logout') }}">Logout</a>
+    {% else %}
+      <a class="px-3" href="{{ url_for('auth_login') }}">Login</a>
+    {% endif %}
+  </div>
+</nav>
+<div class="container mx-auto p-6">
+  {% block content %}{% endblock %}
+</div>
+</body>
+</html>
